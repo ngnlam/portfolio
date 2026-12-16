@@ -1,8 +1,8 @@
 ---
-title: "Entry points I specified for VinFast's car pages, where four in five car-page leads started in the first month"
-seoTitle: "VinFast's online car funnel: product pages, listings and a cost tool | Leo Lam Nguyen"
-description: "I diagnosed why VinFast's redesigned car pages lost leads and specified fixes across the online car funnel: new entry points on product pages, a cost tool prototype, fixes for two buying pages and a check of the domain move. In the first month, 81% of car-page leads started at the entry points in my spec, a share of leads rather than a lift."
-order: 1
+title: "VinFast car shoppers could not reach a sales advisor. I added new ways to ask, and they now start four in five car-page leads"
+seoTitle: "VinFast car pages: from browsing to a sales advisor | Leo Lam Nguyen"
+description: "After a redesign, VinFast car shoppers could no longer reach a sales advisor from the page they were reading. I found where they dropped off and specified new ways to ask for advice. I also won approval for 17 fixes to two buying pages. In the first month, 81% of car-page leads started at the entry points in my spec."
+order: 2
 company: VinFast
 year: "2026"
 role: Product owner
@@ -15,21 +15,22 @@ tiles:
   - { value: "4x", label: "Reached the payment step from the hero deposit button, against mid-page", note: "5.1% of people who tapped it, against 1.3%, 30 Oct to 5 Nov; mostly returning visitors" }
   - { value: "75%", label: "Finished the form once started, from the sticky bar", note: "30 Oct to 11 Nov, against 47% for the form placed on the page" }
 glance:
-  problem: "After a move to a new domain and design, VinFast's car pages collected far fewer leads per visit, the only form sat at the bottom of a long page, and shoppers had to leave to work out what a car would really cost."
-  did: "I mapped where the pages lost people, specified new ways to reach the form and tagged each one, prototyped a cost tool, ranked fixes for two new buying pages, and checked the domain move end to end."
+  problem: "After a move to a new domain and design, VinFast's car pages got far fewer leads per visit. The only form sat at the bottom of a long page. Shoppers had to leave to work out what a car would really cost."
+  did: "I mapped where the pages lost people. I specified new ways to reach the form and tagged each one. I also prototyped a cost tool, ranked fixes for two new buying pages and checked the domain move."
   role: "Product owner for the car funnel: diagnosis, specs, tracking and analysis. The web team built it."
 roles:
   mine: "The button audit, the entry point and tracking specs, the cost tool prototype, the buying page audit and fix list, the domain move check and SEO fix list, content checks before launch, and the analysis."
   team: "The web team built and released the changes, the UI designer added the header button, the tag admin published the tags, my manager set the scope and the division director approved the proposals."
-next: ai-sales-agent
+next: vinfast-marketplace-to-pickup
 card:
-  teaser: "A redesign cut leads on VinFast's car pages. I specified new entry points, prototyped a cost tool, ranked fixes for two buying pages and checked the domain move. In the first month, 81% of car-page leads started at the entry points in my spec."
-  result: "81% of car-page leads via my entry points; 2 proposals approved"
+  teaser: "A redesign left car shoppers with no easy way to ask for advice. I found where they dropped off, added new ways to reach a sales advisor and won approval for 17 fixes to two buying pages."
+  result: "81% of car-page leads start at my entry points; 17 fixes approved"
   image: "../../assets/images/cases/car/live-hero.jpg"
   imageAlt: "The live VF 9 product page hero, with the starting price and one deposit button."
   imageCaption: "Live on the VF 9 page."
   imageKind: wide
 ogImage: /og/car-product-pages.png
+group: cx
 ---
 import { Image } from 'astro:assets';
 import EntryMap from '../../components/case/visuals/EntryMap.astro';
@@ -49,7 +50,7 @@ import vf6Cost from '../../assets/images/work/vf6-cost-prototype.jpg';
 
 <Section id="problem" title="A new design, and the lead pop-up was gone">
 
-In late September VinFast's car pages moved to a new domain and design, and the lead pop-up went with them. Leads per visit fell sharply. The only form sat at the very end of a long page, and a shopper who wanted the on-road cost or a monthly payment had to leave to find it.
+In late September VinFast's car pages moved to a new domain and design, and the lead pop-up went with them. Leads per visit fell sharply. The only form sat at the very end of a long page. A shopper who wanted the on-road cost or a monthly payment had to leave to find it.
 
 <Figure caption="Before: two buttons competing in the hero, and a section button that only scrolled to the bottom.">
   <Image src={heroBefore} alt="The hero before: two buttons side by side, deposit and test drive." widths={[480, 800, 1200]} sizes="(min-width: 1100px) 680px, 100vw" />
@@ -60,9 +61,9 @@ In late September VinFast's car pages moved to a new domain and design, and the 
 
 <Section id="found" title="No button opened the form, and the shop's own data was stale">
 
-- **Every button led away.** I mapped every button on the nine car pages live at the time: most sent people to the shop or only scrolled down, and the only form sat at the very end.
+- **Every button led away.** I mapped every button on the nine car pages live at the time. Most sent people to the shop or only scrolled down. The only form sat at the very end.
 - **The cost data was out of date.** The shop still listed 63 provinces and interest rates last updated in November 2023.
-- **The new buying pages lost people in seconds.** On mobile, 42% of views lasted under three seconds, and in 34 session recordings nobody tapped Get a consultation.
+- **The new buying pages lost people in seconds.** On mobile, 42% of views lasted under three seconds. In 34 session recordings, nobody tapped Get a consultation.
 - **The domain move hid a search problem.** Every moved page passed, but canonical tags on most car pages pointed to broken URLs.
 
 <Figure frame="sand" caption="My audit, kept in Vietnamese as written: today's entry points on the left, the ones I proposed on the right.">
@@ -81,7 +82,7 @@ New entry points could ship in weeks; reworking every section would take months.
 </Decision>
 <Decision title="Keep the deposit button in the hero">
 
-The old hero had deposit and test drive side by side; the new hero has only the deposit button. When switching it to a consultation button came up, I argued to keep deposit: in its first week, people who tapped it reached the payment step 4x as often as mid-page tappers (5.1% against 1.3%), mostly returning visitors. The hero drew 37% of button taps.
+The old hero had deposit and test drive side by side; the new hero has only the deposit button. Some wanted to switch it to a consultation button. I argued to keep the deposit button. In its first week, people who tapped it reached the payment step 4x as often as mid-page tappers (5.1% against 1.3%). Most were returning visitors. The hero drew 37% of button taps.
 
 </Decision>
 <Decision title="Open the form where interest peaks">
@@ -123,10 +124,10 @@ The plan was to send more ads to the two new buying pages. I argued the pages sh
 
 <Section id="shipped" title="New entry points on the car pages, a cost tool and a checked domain move">
 
-- **Entry points:** the mid-page form went live on 23 October; the sticky bar, the header button and the position tags followed on 30 October.
-- **Cost tool:** approved by the division director on 2 November. The mid-page form is live and the fuel-savings comparison has been in user testing since 13 November; on-road cost and installments wait on an API from the shop team.
-- **Buying pages:** a 17-row current-versus-proposed spec, approved by the division director on 18 November, with about 2.8 leads per 1,000 sessions as the baseline to beat.
-- **Domain move:** 30 product pages, 9 car and 21 scooter, checked at the server, search and analytics level, plus a technical SEO fix list for the canonical errors.
+- **Entry points:** the mid-page form went live on 23 October. The sticky bar, the header button and the position tags followed on 30 October.
+- **Cost tool:** approved by the division director on 2 November. The mid-page form is live. The fuel-savings comparison has been in user testing since 13 November. On-road cost and installments wait on an API from the shop team.
+- **Buying pages:** a 17-row spec of current and proposed versions, approved by the division director on 18 November. The baseline to beat is about 2.8 leads per 1,000 sessions.
+- **Domain move:** I checked 30 product pages, 9 car and 21 scooter, at the server, search and analytics level. I also wrote a technical SEO fix list for the canonical errors.
 
 <EntryMap />
 
@@ -139,7 +140,7 @@ The plan was to send more ads to the two new buying pages. I argued the pages sh
 
 <Section id="results" title="Four in five car-page leads came through the new entry points in the first month">
 
-Over the first 26 days, 87% of car-page leads started at one of the new entry points, up from 54% in the first nine days: 81% through the mid-page form and sticky bar in my spec, the rest through the header button the UI designer added. Part of the rise comes from how leads are counted, since from about 1 November the old bottom form opened from the sticky bar and header button instead of sitting on the page. Scooter pages, which did not change, stayed flat over the same weeks, at about 0.6 leads per 1,000 views before and after. The 81% and 87% are shares of car-page leads, not a lift in lead volume.
+Over the first 26 days, 87% of car-page leads started at one of the new entry points, up from 54% in the first nine days. 81% came through the mid-page form and sticky bar in my spec. The rest came through the header button the UI designer added. Part of the rise comes from how leads are counted. From about 1 November, the old bottom form opened from the sticky bar and header button instead of sitting on the page. Scooter pages, which did not change, stayed flat over the same weeks, at about 0.6 leads per 1,000 views before and after. The 81% and 87% are shares of car-page leads, not a lift in lead volume.
 
 <ShareBars
   label="Share of car-page leads that started at a new entry point. Before launch, all leads came from the bottom form. In the first nine days, 54% came from the new entry points. Over the first 26 days, 87% did."
@@ -177,6 +178,6 @@ Over the first 26 days, 87% of car-page leads started at one of the new entry po
 <Section id="learned" title="A tag on every button paid for itself">
 
 - Tagging every position cost almost nothing and turned a 26-day re-measure into a few minutes of work.
-- Forms that open on request finish more often than a form placed on the page: 75% from the sticky bar against 47% mid-page, 30 October to 11 November. Making every entry point open the form is my next test.
+- Forms that open on request get finished more often than a form placed on the page: 75% from the sticky bar against 47% mid-page, 30 October to 11 November. Making every entry point open the form is my next test.
 
 </Section>

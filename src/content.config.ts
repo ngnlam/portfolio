@@ -47,6 +47,8 @@ const cases = defineCollection({
           imageCaption: z.string().optional(),
           /** How the Work page frames the image: a phone screen, a wide screenshot or a photo. */
           imageKind: z.enum(['phone', 'wide', 'photo']).default('wide'),
+          /** For a case without a picture: the journey stages, drawn as a simple diagram on Work. */
+          journey: z.array(z.string()).optional(),
         })
         .optional(),
       /** Path under /public, e.g. /og/zalo-showroom.png. Falls back to the default OG image. */
@@ -55,7 +57,8 @@ const cases = defineCollection({
       // A case with no company logo, for example a personal system.
       noLogo: z.boolean().optional(),
       // Which section of the Work page the case sits in.
-      group: z.enum(['ai', 'growth']).default('growth'),
+      // 'cx': the customer experience case studies at the top. 'related': the shorter list below.
+      group: z.enum(['cx', 'related']).default('cx'),
     }),
 });
 

@@ -18,7 +18,7 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 ---
 <BaseLayout
   title="About | Leo Lam Nguyen"
-  description="Growth and product specialist in Hanoi: an AI sales agent at VinFast, requirements for an AI security robot at VinDynamics, rider journeys at Xanh SM."
+  description="Digital customer experience in Hanoi. I work on how people buy a vehicle at VinFast, evaluate robotics data at VinDynamics, and book a first ride or sign up to drive at Xanh SM."
   current="about"
 >
   <section class="container intro" aria-labelledby="about-title">
@@ -27,6 +27,7 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
       <p class="intro__lead">{CV.intro.lead}</p>
       <p class="intro__body">{CV.intro.body}</p>
       <div class="intro__actions">
+        <Button href="/work" variant="primary">See customer experience case studies</Button>
         <Button href={CV_PDF} variant="secondary" event="cv_download" eventData={{ from: 'about' }}>
           <Icon name="arrowDown" size={18} /> Download the CV (PDF)
         </Button>
@@ -144,11 +145,11 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
         <ul class="edu__list" role="list">
           {CV.programs.map((e) => (
             <li class="edu-item">
-              <span class="edu-item__logo"><img src={e.logo} alt="" loading="lazy" decoding="async" /></span>
+              <span class="edu-item__logo">{e.logo ? <img src={e.logo} alt="" loading="lazy" decoding="async" /> : <span class="lbl lbl--sm" aria-hidden="true">{e.mark}</span>}</span>
               <span class="edu-item__text">
                 <span class="edu-item__what">{e.what}</span>
                 <span class="muted">{e.where}</span>
-                <span class="lbl lbl--sm muted">Completed {e.dates}</span>
+                <span class="lbl lbl--sm muted">{e.dates === 'in progress' ? 'In progress' : `Completed ${e.dates}`}</span>
               </span>
             </li>
           ))}

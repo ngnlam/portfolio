@@ -7,39 +7,36 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Button from '../../components/Button.astro';
 import Icon from '../../components/Icon.astro';
 import RoleChip from '../../components/RoleChip.astro';
-import ToolChips from '../../components/ToolChips.astro';
-import Pipeline from '../../components/work/Pipeline.astro';
-import LeadCard from '../../components/work/LeadCard.astro';
 import { LOGOS } from '../../data/logos';
 import { COMPANY_LOGO } from '../../data/case';
-import { WORK_GROUPS, SIDE_PROJECTS } from '../../data/work';
+import { SIDE_PROJECTS } from '../../data/work';
 
 const cases = (await getCollection('cases')).sort((a, b) => a.data.order - b.data.order);
-for (const c of cases) {
-  if (!c.data.card?.image) throw new Error(`Case "${c.id}" needs card.image, card.imageAlt and card.teaser for the Work page`);
+const cxCases = cases.filter((c) => c.data.group === 'cx');
+const related = cases.filter((c) => c.data.group === 'related');
+for (const c of cxCases) {
+  const card = c.data.card;
+  if (!card?.teaser || (!card.image && !card.journey)) throw new Error(`Case "${c.id}" needs card.teaser and either card.image or card.journey for the Work page`);
 }
 
 const anchors = [
-  { label: 'AI products', href: '#ai' },
-  { label: 'Growth and product', href: '#growth' },
+  { label: 'Case studies', href: '#cx' },
+  { label: 'Related work', href: '#related' },
   { label: 'Side projects', href: '#side-projects' },
 ];
 const sections = [
-  { id: 'ai', kicker: 'AI products', title: 'AI products I built, shipped and specified', items: cases.filter((c) => c.data.group === 'ai') },
-  { id: 'growth', kicker: 'Growth and product', title: 'Growth and product work', items: cases.filter((c) => c.data.group !== 'ai') },
+  { id: 'cx', kicker: 'Eight case studies', title: 'Buyers, riders and drivers, from first touch to handover', items: cxCases },
 ];
-const WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty'];
-const rowCount = WORK_GROUPS.reduce((n, g) => n + g.rows.length, 0);
-const moreCount = WORDS[rowCount] ?? String(rowCount);
 const logoHeight = { VinFast: 46, VinDynamics: 48, 'Xanh SM': 32, 'Side project': 44 } as const;
 ---
 <BaseLayout
-  title="Work | Leo Lam Nguyen"
-  description="Product case studies from VinFast, VinDynamics, Xanh SM and my own products, with the decisions and the numbers."
+  title="Customer experience case studies | Leo Lam Nguyen"
+  description="Eight customer experience case studies from VinFast, VinDynamics and Xanh SM: where buyers, riders and drivers got stuck, what I changed, and what happened next."
   current="work"
 >
   <section class="container work-top">
-    <h1 class="d h-display">Work</h1>
+    <h1 class="d h-display work-title">Customer experience case studies</h1>
+    <p class="work-lede">How people buy an EV, book a first ride, sign up to drive and evaluate robotics data: where they got stuck, what I changed, and what happened next.</p>
     <nav class="work-anchors" aria-label="Sections on this page">
       {anchors.map((a, i) => (
         <a href={a.href} class:list={['lbl', 'work-anchors__link', i === 0 && 'is-first']}>{a.label}</a>
@@ -61,9 +58,10 @@ const logoHeight = { VinFast: 46, VinDynamics: 48, 'Xanh SM': 32, 'Side project'
       return (
         <section class:list={['case-row-wrap', si === 0 && i === 0 && 'case-row-wrap--band']} aria-labelledby={`case-${c.id}`}>
           <div class:list={['container', 'case-row', si === 0 && i === 0 && 'case-row--first', i % 2 === 1 && 'case-row--rev']}>
+            {card.image ? (
             <figure class:list={['case-row__fig', `case-row__fig--${kind}`]}>
               <Image
-                src={card.image!}
+                src={card.image}
                 alt={card.imageAlt ?? ''}
                 widths={kind === 'phone' ? [230, 460] : [480, 800, 1200]}
                 sizes={kind === 'phone' ? '230px' : kind === 'photo' ? '(min-width: 900px) 420px, 90vw' : '(min-width: 900px) 640px, 90vw'}
@@ -72,6 +70,16 @@ const logoHeight = { VinFast: 46, VinDynamics: 48, 'Xanh SM': 32, 'Side project'
               />
               {card.imageCaption && <figcaption class="case-row__cap muted">{card.imageCaption}</figcaption>}
             </figure>
+            ) : (
+            <figure class="case-row__fig case-row__fig--journey">
+              <ol class="jrny" aria-label={`Journey stages: ${card.journey!.join(', ')}`}>
+                {card.journey!.map((stage, n) => (
+                  <li class="jrny__step"><span class="lbl lbl--sm muted">{String(n + 1).padStart(2, '0')}</span><span class="jrny__name">{stage}</span></li>
+                ))}
+              </ol>
+              {card.imageCaption && <figcaption class="case-row__cap muted">{card.imageCaption}</figcaption>}
+            </figure>
+            )}
             <div class="case-row__text">
               <span class="case-row__brand">
                 {logo && <Image src={logo.src} alt={logo.name} height={logoHeight[c.data.company]} densities={[1, 2]} class="case-row__logo" />}
@@ -105,73 +113,24 @@ const logoHeight = { VinFast: 46, VinDynamics: 48, 'Xanh SM': 32, 'Side project'
 
   <section class="container more" aria-labelledby="more-title">
     <div class="more__head">
-      <span class="lbl clay">{rowCount > 0 ? 'More projects' : 'Side projects'}</span>
-      <h2 id="more-title" class="d h-section">{rowCount > 0 ? `${moreCount} more, grouped by kind` : 'Small tools I built for myself'}</h2>
+      <span class="lbl clay">Related work</span>
+      <h2 id="more-title" class="d h-section">Requirements, measurement and AI tools behind the journeys</h2>
     </div>
 
-    {WORK_GROUPS.map((g) => (
-      <div id={g.id} class="group">
-        <h3 class="d group__title">{g.name}</h3>
-        <ul class="rows" role="list">
-          {g.rows.map((r) => (
-            <li class="row">
-              <details id={r.id} class="row__details" open={r.id === 'lead-engine'}>
-                <summary class="row__summary" data-umami-event="short_case_expand" data-umami-event-item={r.id}>
-                  <span class="row__main">
-                    <span class="row__title">{r.title}</span>
-                    <span class="row__problem"><span class="lbl lbl--sm clay row__problem-lbl">Problem</span>{r.problem}</span>
-                  </span>
-                  <span class="row__meta">
-                    <RoleChip role={r.role} />
-                    <span class="row__co">
-                      <span class="d row__company">{r.company}</span>
-                      <span class="lbl lbl--sm muted">{r.year}</span>
-                    </span>
-                  </span>
-                  <span class="row__toggle" aria-hidden="true">
-                    <svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.6" fill="none" /></svg>
-                  </span>
-                </summary>
-                <div class="row__body">
-                  <div class="row__cols">
-                    <div class="row__col">
-                      <span class="lbl lbl--sm clay">What I decided</span>
-                      <p>{r.decided}</p>
-                    </div>
-                    <div class="row__col">
-                      <span class="lbl lbl--sm clay">Outcome</span>
-                      <p>{r.outcome}</p>
-                    </div>
-                  </div>
-                  {r.visual === 'lead-engine' && (
-                    <div class="row__visual">
-                      <Pipeline />
-                      <LeadCard />
-                    </div>
-                  )}
-                  {r.images.map((im) => (
-                    <figure class="row__fig" style={`max-width:${im.maxWidth}`}>
-                      <Image src={im.img} alt={im.alt} widths={[480, 820, 1200, 1640].filter((w) => w <= im.img.width)} sizes={`(min-width: 900px) ${im.maxWidth === '100%' ? '1100px' : im.maxWidth}, 100vw`} class="row__img" />
-                      {im.caption && <figcaption class="row__cap muted">{im.caption}</figcaption>}
-                    </figure>
-                  ))}
-                  {r.links.length > 0 && (
-                    <div class="row__links">
-                      {r.links.map((l) => (
-                        <Button href={l.href} variant="secondary" size="sm" target="_blank">
-                          {l.label}<Icon name="arrowUpRight" size={16} />
-                        </Button>
-                      ))}
-                    </div>
-                  )}
-                  <ToolChips tools={r.tools} />
-                </div>
-              </details>
-            </li>
-          ))}
-        </ul>
-      </div>
-    ))}
+    <div id="related" class="group">
+      <ul class="rows" role="list">
+        {related.map((c) => (
+          <li class="row">
+            <a href={`/work/${c.id}`} class="side" data-umami-event="case_card_click" data-umami-event-case={c.id} data-umami-event-from="work-related">
+              <span class="side__title">{c.data.title}</span>
+              <span class="side__line muted">{c.data.card?.result ?? c.data.company}</span>
+              <span class="side__role"><RoleChip role={c.data.role} /></span>
+              <span class="side__go" aria-hidden="true"><Icon name="arrowUpRight" size={16} /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
 
     <div id="side-projects" class="group">
       <h3 class="d group__title">Side projects</h3>
@@ -204,6 +163,9 @@ const logoHeight = { VinFast: 46, VinDynamics: 48, 'Xanh SM': 32, 'Side project'
   /* ---------- top ---------- */
   .work-top { padding-block: 40px 40px; display: flex; flex-direction: column; gap: 24px; }
   @media (min-width: 900px) { .work-top { padding-block: 96px 64px; gap: 28px; } }
+  .work-title { font-size: clamp(40px, 6vw, 88px); }
+  .work-lede { font-size: 17px; line-height: 1.6; max-width: 62ch; }
+  @media (min-width: 900px) { .work-lede { font-size: 20px; } }
   .work-anchors {
     display: flex; gap: 8px;
     overflow-x: auto; scrollbar-width: none;
@@ -265,6 +227,19 @@ const logoHeight = { VinFast: 46, VinDynamics: 48, 'Xanh SM': 32, 'Side project'
     .case-row__fig { flex: 7 1 520px; padding: 32px; border-radius: var(--radius-lg); gap: 14px; }
   }
   .case-row__fig--phone, .case-row__fig--photo { align-items: center; }
+  .case-row__fig--journey { justify-content: center; }
+  .jrny { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; counter-reset: none; }
+  .jrny__step {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 12px 14px; background: var(--color-white);
+    border: var(--line); border-radius: 12px;
+  }
+  .jrny__name { font-weight: 500; font-size: 15px; line-height: 1.35; }
+  @media (min-width: 900px) {
+    .jrny { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+    .jrny__step { flex-direction: column; gap: 6px; min-height: 92px; }
+    .jrny__name { font-size: 16px; }
+  }
   .case-row__fig :global(.case-row__img) {
     width: 100%; height: auto;
     border: var(--line); border-radius: 12px; background: var(--color-white);

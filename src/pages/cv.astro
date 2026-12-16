@@ -43,7 +43,7 @@ const jobs = CV.group.jobs;
       <section>
         <h2>Experience</h2>
         <div class="row group">
-          <span>{CV.group.label}: {CV.group.members}</span>
+          <span>{CV.group.label}</span>
           <span class="date">{CV.group.place} | {CV.group.dates}</span>
         </div>
         <div class="nest">
@@ -54,7 +54,7 @@ const jobs = CV.group.jobs;
                   <span><b>{job.company}</b>{job.title && <> | {job.title}</>}</span>
                   <span class="date">{job.dates}</span>
                 </div>
-                {job.scope && <p class="scope">{job.scope}</p>}
+                {job.scope && !job.lines?.some((l) => l.scope) && <p class="scope">{job.scope}</p>}
               </div>
               {job.lines && (
                 <ul>
@@ -97,21 +97,6 @@ const jobs = CV.group.jobs;
           </article>
         ))}
 
-        <p class="earlier keep">
-          <b>Earlier:</b>{' '}
-          {CV.earlier.map((e, i) => (
-            <>{i > 0 && ' '}{e.company}, {e.text} ({e.dates}).</>
-          ))}
-        </p>
-      </section>
-
-      <section class="keep">
-        <h2>Independent products</h2>
-        <ul>
-          {CV.products.map((p) => (
-            <li><b>{p.name}</b>, {p.text}</li>
-          ))}
-        </ul>
       </section>
 
       <section class="keep">
@@ -135,13 +120,18 @@ const jobs = CV.group.jobs;
       </section>
 
       <section class="keep">
-        <h2>Professional programs (online)</h2>
+        <h2>Professional development</h2>
         {CV.programs.map((e) => (
           <div class="row edu">
-            <span><b>{e.what}</b> | {e.where}</span>
-            <span class="date">{e.dates}</span>
+            <span><b>{e.where}</b> | {e.what}</span>
+            <span class="date">{e.dates === 'in progress' ? 'In progress' : e.dates}</span>
           </div>
         ))}
+      </section>
+
+      <section class="keep">
+        <h2>Recognition</h2>
+        <p><b>{CV.awards[0].what}</b> | {CV.awards[0].where}, {CV.awards[0].year}</p>
       </section>
     </main>
   </body>

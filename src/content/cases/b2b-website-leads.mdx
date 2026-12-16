@@ -1,35 +1,36 @@
 ---
-title: "A VinDynamics website that turns AI-lab visitors into enquiries, and the data warehouse I built solo behind its reports"
-seoTitle: "A B2B website that turns visitors into enquiries | Leo Lam Nguyen"
-description: "I set the sitemap, lead capture, tracking and routing for VinDynamics' website and built its marketing data warehouse in BigQuery, so every report reads from one place."
-order: 7
+title: "AI labs judge robotics data long before they call sales. I mapped how they buy, and built a site that sends every inquiry to the right team"
+seoTitle: "B2B buyer journey for robotics data at VinDynamics | Leo Lam Nguyen"
+description: "I mapped how AI labs find, test and buy robotics data, in seven stages. I also mapped how BD, product marketing and product pass work along, from research to the business and product requirements (BRD and PRD). Then I turned both into a website where every inquiry reaches the right team in Teams."
+order: 8
 company: VinDynamics
 year: "2026"
 role: Product owner
 team: "Web vendor (build), outside designer (with me), a teammate (ad tags), BD (lead owners)"
-timeline: "Apr to Aug 2026"
+timeline: "Apr to Sep 2026"
 stages: [Discover, Define, Decide, Ship, Measure]
 tools: [GA4, BigQuery, Dataform, Power Automate]
 tiles:
   - { value: "5", label: "Places to ask for a sample, ranked by intent", note: "two menu buttons, a dataset form, an exit popup and a chat bubble" }
-  - { value: "49", label: "Mobile speed score after the first fixes from my audit", note: "PageSpeed lab score, up from 27, 4 to 10 Aug; the fix list was still open when I left" }
+  - { value: "49", label: "Mobile speed score after the first fixes from my audit", note: "PageSpeed lab score, up from 27, 4 to 10 Aug" }
   - { value: "37", label: "Tables and views in the warehouse I built solo", note: "four layers in BigQuery, refreshed every morning at 7" }
 glance:
   problem: "VinDynamics' website had no event tracking, and enquiries sat in an inbox where BD couldn't tell a buyer from a job seeker."
-  did: "I set the sitemap and navigation, ranked where visitors leave details, specified the tracking, routed every enquiry to the right team in Teams, and built the data warehouse every report reads from."
+  did: "I set the sitemap and menus and ranked where visitors leave their details. I specified the tracking and sent every enquiry to the right team in Teams. I also built the data warehouse every report reads from."
   role: "Product owner for the site's growth side, and sole builder of the warehouse. A vendor built the site."
 roles:
   mine: "Roadmap, sitemap and navigation, design direction, the lead capture plan, vendor brief, tracking specs, homepage tags, the Teams routing flows, testing, the BigQuery warehouse and its dashboards, the weekly report and SEO."
   team: "The vendor built the site, forms and email; an outside designer designed the pages; a teammate owned ad tags; BD owns the leads."
-next: chiem-nghiem
+next: dyno-requirements
 card:
-  teaser: "VinDynamics' site had no tracking and sent every enquiry to an inbox. I ranked where visitors leave details, specified the tracking and routed every enquiry to the right team in Teams."
-  result: "Every enquiry routed in Teams; one warehouse behind every report"
+  teaser: "AI lab engineers judge robotics data long before they talk to sales. I mapped how they buy in seven stages and how our teams pass work along. Then I turned both into a site where every inquiry reaches the right team."
+  result: "7-stage buyer journey adopted; every inquiry routed in Teams"
   image: "../../assets/images/cases/web/plan-home.png"
   imageAlt: "A homepage mockup with Get Sample Data and Talk to Our Team buttons in the menu, and a sample request form beside the hero."
   imageCaption: "From my lead capture plan."
   imageKind: wide
 ogImage: /og/b2b-website-leads.png
+group: cx
 ---
 import { Image } from 'astro:assets';
 import Sitemap from '../../components/case/visuals/Sitemap.astro';
@@ -44,25 +45,57 @@ import teamsCard from '../../assets/images/cases/web/teams-card.png';
 import flowCard from '../../assets/images/cases/web/flow-card.png';
 import flowSwitch from '../../assets/images/cases/web/flow-switch.png';
 import dataform from '../../assets/images/work/dataform-graph.jpg';
+import buyerMap from '../../assets/images/cases/diagrams/b2b-buyer-journey.png';
 
-<Section id="problem" title="No tracking, enquiries buried in an inbox, and data in four places">
+<Section id="problem" title="Engineers judge the data long before they talk to sales">
 
-For a company selling robot training data, the website is where an AI lab first asks for a sample. In April it had no event tracking, enquiries reached BD late, mixed with job applications, and ad and web data sat in separate tools with no shared definitions.
+VinDynamics sells robot training data to AI labs and robotics companies. The person who finds it is usually a machine learning (ML) or research engineer. The person who signs is a head of AI or data, with the CEO and procurement close behind. For them the website is where they first judge a dataset and ask for a sample. In April it had no event tracking. Enquiries reached BD late, mixed with job applications. Ad and web data sat in separate tools with no shared definitions.
 
 </Section>
 
 <Section id="found" title="Buyers read first, then ask for a sample">
 
-- **Buyers research before they talk.** The right offer, a free data sample, belongs where they read, and the only form sat at the bottom of every page.
+- **Seven stages, and the riskiest one is proof.** I mapped how AI labs buy robotics data in seven stages: Awareness, Active Search, Consideration, Validation, Close, Onboarding and Expansion. Engineers discover datasets on Hugging Face first and Google second. Anxiety peaks at Validation, when they need to check data quality before anyone talks price.
+- **Different people at different stages.** I wrote down who does what in the buying group, instead of vague "involved" labels. The engineer drives Search to Validation. The head of AI or data decides. The CEO and procurement close.
+- **Buyers research before they talk.** The right offer, a free data sample, belongs where they read. But the only form sat at the bottom of every page.
 - **Leads arrived without context.** No field said what someone wanted, and job seekers used the same form.
-- **The early numbers were polluted.** In June, about 45% of the lead events recorded in analytics came from test and staging sites, so any before and after had to filter them out first.
+- **The early numbers were polluted.** In June, about 45% of the lead events in analytics came from test sites. Any before and after had to filter them out first.
 - **AI labs ask assistants, not Google.** 68% of 266 target keywords had no search volume, so I made citations by AI assistants the search goal.
+
+<Figure src={buyerMap} alt="Diagram of the seven stages an AI lab goes through to buy robotics data, from left to right: Awareness, Active Search, Consideration, Validation, Close, Onboarding and Expansion. Validation is highlighted as the riskiest step, where buyers need proof. Below each stage is what changed, such as a free data sample as the main ask and inquiries routed to sales in Teams." caption="Diagram I made from the project, simplified from my buyer map." frame="white" />
+
+<Figure caption="The seven-stage buyer journey, summarized from my journey map. Each stage in the map also lists touchpoints, pains, drop-off risks and the team that owns it.">
+  <DataTable
+    caption="How AI labs buy robotics data"
+    head={['Stage', 'What the buyer is doing', 'Who leads']}
+    boldLast={false}
+    rows={[
+      ['Awareness', 'Hits a data gap in a robotics model', 'ML or research engineer'],
+      ['Active Search', 'Searches Hugging Face, Google and GitHub by data type and industry', 'Engineer'],
+      ['Consideration', 'Compares datasets and the build or buy option', 'Engineer, head of AI'],
+      ['Validation', 'Requests a sample and checks quality', 'Engineer, head of data'],
+      ['Close', 'Agrees scope, price and data rights', 'Head of AI, procurement, CEO'],
+      ['Onboarding', 'Receives the data and plugs it into training', 'Engineer'],
+      ['Expansion', 'Orders more hours or new industries', 'Head of AI'],
+    ]}
+  />
+</Figure>
 
 </Section>
 
 <Section id="decisions" title="A free sample, offered in five places, and every enquiry routed">
 
 <Decisions>
+<Decision title="Frame the map around the buyer, not the channel">
+
+An early draft split the journey by channel. I rebuilt it around the engineer's own steps and dropped stage lengths we had no source for. Then I used the map to decide what the site must do at Search and Validation.
+
+</Decision>
+<Decision title="Map how our own teams hand work over">
+
+A buyer's request crosses several teams before anything ships. I mapped how work moves from BD research through product marketing to the BRD and PRD. Each step has an output, a clear finish line and an owner. Now the BRD, R&D checks and business checks run at the same time instead of in a queue.
+
+</Decision>
 <Decision title="Offer a sample, not a newsletter">
 
 A visitor who asks for a data sample has told us what they want to buy, so the sample request became the main call to action.
@@ -80,12 +113,12 @@ I specified 13 events across discovery, evaluation and lead capture, and cut vid
 </Decision>
 <Decision title="One warehouse, every metric defined once">
 
-As the only data person on the team, I built a four-layer warehouse in BigQuery that joins GA4, Google Ads, LinkedIn Ads and the lead tracker, so each metric is defined once and every report reads from the same place.
+I was the only data person on the team. I built a four-layer warehouse in BigQuery that joins GA4, Google Ads, LinkedIn Ads and the lead tracker. Each metric is defined once, and every report reads from the same place.
 
 </Decision>
 <Decision title="Send every enquiry to a person in Teams">
 
-Each submission posts a card to Microsoft Teams, BD tags it in one tap, and a second flow routes it to sales, recruitment, procurement or brand. Our tenant blocked the "row changed" trigger, so the second flow runs every 15 minutes.
+Each form sent posts a card to Microsoft Teams. BD tags it in one tap. A second flow sends it to sales, recruitment, procurement or brand. Our tenant blocked the "row changed" trigger, so the second flow runs every 15 minutes.
 
 </Decision>
 </Decisions>
@@ -144,12 +177,13 @@ The new homepage went live at the end of June, built on my sitemap, tracking spe
 
 </Section>
 
-<Section id="results" title="One warehouse behind every report, and every enquiry routed to a person">
+<Section id="results" title="A journey the teams work from, and every inquiry routed to a person">
 
-In the week after the June redesign, 5 of the 7 people who started the contact form finished it, against 50% the week before. The sample is too small to call a result, so I read it as a direction.
+The buyer map became the shared reference for the site, BD and product marketing. The routing has run on every inquiry since it went live.
 
+- **Routing:** every website inquiry lands in Teams as a card, sorted into B2B sales, recruitment, procurement, brand or unclear. BD sees buyers without digging through job applications.
 - Rebuilding the channel rules in the warehouse moved 589 paid LinkedIn sessions out of the wrong channel.
-- A speed audit I ran traced slow mobile pages to reCAPTCHA loading three times; after the vendor's first fixes, the mobile PageSpeed lab score went from 27 to 49 (4 to 10 August). The rest of the fix list was still open when I left.
+- A speed audit I ran traced slow mobile pages to reCAPTCHA loading three times. After the vendor's first fixes, the mobile PageSpeed lab score went from 27 to 49 (4 to 10 August).
 - **Next:** grow enquiry volume, then measure form completion again once enough people start the form.
 
 </Section>

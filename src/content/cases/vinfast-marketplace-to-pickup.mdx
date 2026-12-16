@@ -1,0 +1,116 @@
+---
+title: "Shopee buyers cancelled paid scooter orders just to fix a detail. I fixed the steps before checkout and doubled chat replies"
+seoTitle: "VinFast scooters on Shopee: from order to in-person pickup | Leo Lam Nguyen"
+description: "I reopened and ran VinFast's electric scooter store on Shopee, from listing to pickup. Three in four cancellations after payment came from buyers who wanted to edit their order. So I fixed the order steps, the answers and the pickup steps. The chat reply rate more than doubled."
+order: 3
+company: VinFast
+year: "2026"
+role: Product owner
+team: "My manager (pickup points, pricing, approval), a teammate (product content), sales advisors (calls and handover), Shopee's seller team, an agency (in-platform ads)"
+timeline: "Sep to Nov 2026"
+status: "Reopened and ran it from Sep to Nov 2026"
+stages: [Discover, Define, Decide, Ship, Measure]
+tools: [Excel, Claude]
+tiles:
+  - { value: "3 in 4", label: "Cancellations after payment came from buyers who wanted to edit the order", note: "9 Nov to 8 Dec 2026, from the Shopee order export" }
+  - { value: "2x+", label: "Chat reply rate, more than doubled", note: "from 20.5% (10 to 25 Oct) to 47.7% (seller center, 9 Dec)" }
+  - { value: "2%", label: "Failed-order rate", note: "week of 30 Nov, well under Shopee's 10% limit" }
+glance:
+  problem: "Buyers could order a VinFast scooter on Shopee, but they could not edit an order once placed. Pre-order dates were vague. Chats went unanswered after the platform's bot. Many buyers cancelled and ordered again, or gave up."
+  did: "I reopened the store and rebuilt the 14 listings by hand. I read every cancellation reason. Then I changed the order steps, the answers buyers see and the pickup steps, and ran a daily order review with sales."
+  role: "I ran the store day to day. My manager approved prices and pickup points. Sales advisors handed the scooters over."
+roles:
+  mine: "Reopening the shop, the listings and product content checks, the order tracking sheet and daily review, the cancellation analysis, the Q&A and quick replies, the move to in-stock listings, the no auto-cancel rule, and weekly reporting."
+  team: "My manager chose the pickup points and approved prices. A teammate wrote the product descriptions. Sales advisors called buyers and handed over the scooters. An agency ran in-platform ads."
+next: ai-sales-agent
+card:
+  teaser: "Buyers ordered VinFast scooters on Shopee, then cancelled to fix a detail. I read every cancellation, fixed the steps before checkout and more than doubled the chat reply rate."
+  result: "Chat replies more than doubled; failed orders at 2%"
+  journey: [Find the scooter, Order and pay, Confirmation, Pickup in person]
+  imageCaption: "The steps a Shopee buyer goes through."
+group: cx
+---
+import DataTable from '../../components/case/visuals/DataTable.astro';
+import pickupMap from '../../assets/images/cases/diagrams/shopee-pickup.png';
+
+<Section id="problem" title="Buyers ordered, then cancelled to fix a detail">
+
+<Figure src={pickupMap} alt="Diagram of the four Shopee buyer steps from left to right: Find the scooter, Order and pay, Confirmation, and Pickup in person. Order and pay is highlighted, where buyers could not edit an order and cancelled. Below each step is what I changed, such as Q&A on vouchers and payment and in-stock listings." caption="Diagram I made from the project, based on my weekly store review." frame="white" />
+
+VinFast sells electric scooters on Shopee, Vietnam's largest marketplace. The storefront had been closed; I reopened it in September with 14 models. A buyer finds a scooter and pays on Shopee. Then they collect it in person at one pickup point per city. They only show their ID on the government app. The trouble was in the middle. Shopee does not let a buyer edit an order once placed. Pre-order dates were unclear. Questions after the platform's bot went unanswered for hours. So paid orders were being cancelled.
+
+</Section>
+
+<Section id="found" title="Three in four cancellations were buyers trying to change something">
+
+- **Editing was the main reason.** In the month to 8 December, three in four cancellations after payment came from buyers who wanted to change the order or the address. They were not leaving; they had no other way to fix a mistake.
+- **Pre-orders cancelled most.** Most pre-orders were cancelled before pickup, because buyers did not know when their scooter would arrive.
+- **The bot handed over to nobody.** Shopee's AI answered first. But detailed questions about delivery time or payment went to a shop inbox with no one assigned. The bot also quoted delivery times from old product text at times.
+- **Payment caused the rest.** Vouchers, addresses and payment methods confused buyers at checkout.
+
+</Section>
+
+<Section id="decisions" title="Fix what makes buyers cancel, before buying more traffic">
+
+<Decisions>
+<Decision title="Answer the edit question before the order">
+
+Buyers could not edit an order, so I helped them get it right the first time. I wrote Q&A and quick replies that explain vouchers, the address, payment and pickup before checkout.
+
+</Decision>
+<Decision title="Sell what is in stock">
+
+Pre-orders were the most cancelled. I moved the listings to scooters in stock, so the buyer knows the pickup date when they pay.
+
+</Decision>
+<Decision title="Never cancel on a buyer's behalf">
+
+Shopee penalizes a shop that asks buyers to cancel, and an auto-cancel loses a buyer who only wanted a change. I set a rule: the shop never cancels or nudges a buyer to cancel. Sales advisors call instead and fix the detail.
+
+</Decision>
+<Decision title="Review every order every day">
+
+I built an order tracking sheet from the Shopee export. Each morning I reviewed it with sales: which orders to confirm, which scooters are ready, which buyers need a call.
+
+</Decision>
+</Decisions>
+
+</Section>
+
+<Section id="shipped" title="A store that runs every day, from listing to pickup">
+
+<Figure caption="Where each step goes wrong, and what I changed. From my weekly storefront review.">
+  <DataTable
+    caption="Shopee order to pickup"
+    head={['Step', 'What went wrong', 'What I changed']}
+    boldLast={false}
+    rows={[
+      ['Find the scooter', 'Old listings with negative comments', '14 models re-listed by hand, with checked product content'],
+      ['Order and pay', 'No way to edit; vouchers and payment unclear', 'Q&A and quick replies on vouchers, address and payment'],
+      ['Confirmation', 'Pre-order dates unknown; chats unanswered', 'In-stock listings; daily order review with sales'],
+      ['Pickup in person', 'Buyers unsure where and what to bring', 'One pickup point per city, ID on the government app only'],
+    ]}
+  />
+</Figure>
+
+- **Listings:** 14 models and their colors, entered by hand after the bulk upload failed. On the way I caught and fixed four errors in product descriptions.
+- **Answers:** 19 Q&A sets I wrote for the shop, plus quick replies for the questions buyers ask most.
+- **Operations:** a daily order review and a weekly report on cancellations, chat replies and failed orders.
+
+</Section>
+
+<Section id="results" title="More answers, few failed orders, and a store that runs every week">
+
+- **Chat replies more than doubled**, from 20.5% in late October to 47.7% by 9 December.
+- **Failed orders stayed low:** 2% in the week of 30 November, against Shopee's 10% limit.
+- **Pre-orders went to zero** from 27 November, when the shop moved to in-stock models.
+- **Next:** reach Shopee's 80% reply standard with a set chat schedule. Then track how many cancellations to edit an order remain, now that buyers get answers before they pay.
+
+</Section>
+
+<Section id="learned" title="A cancellation is often a buyer asking for help">
+
+- Reading the cancellation reasons one by one changed the problem from "buyers don't want it" to "buyers can't fix a typo".
+- On a marketplace the platform owns the rules, so the fixes that work are the ones that happen before checkout.
+
+</Section>

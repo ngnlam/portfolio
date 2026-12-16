@@ -27,12 +27,6 @@ export const WORK_GROUPS: WorkGroup[] = [];
 
 export const SIDE_PROJECTS: { title: string; role: Role; line: string; href: string | null }[] = [
   {
-    "title": "Chiêm Nghiệm",
-    "role": "Product owner",
-    "line": "A tử vi web app for working people stuck on a decision, live since 14 November.",
-    "href": "/work/chiem-nghiem"
-  },
-  {
     "title": "Energy audit",
     "role": "Builder",
     "line": "A small tool to see which parts of your week give you energy.",

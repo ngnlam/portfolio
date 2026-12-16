@@ -1,0 +1,116 @@
+---
+title: "VinFast buyers waited between online and offline steps. I mapped one buying path, from the first ad to owning the car"
+seoTitle: "VinFast O2O customer journey and operating model | Leo Lam Nguyen"
+description: "With VinFast's O2O Growth head, I mapped how a buyer goes from an ad to a test drive, a deposit, delivery and referral. The map has five stages, the online and offline steps in each, and the shared systems that pass the buyer along. The goal: less time from sign-up to taking the car home."
+order: 1
+company: VinFast
+year: "2026"
+role: Product owner
+team: "O2O Growth head (direction, approval), sales advisors and dealers (offline steps), the build team (website, shop, apps), the data team"
+timeline: "Oct to Nov 2026"
+stages: [Discover, Define, Decide]
+tools: [GA4, Salesforce, Figma, Excel]
+tiles:
+  - { value: "5", label: "Customer stages, from first ad to loyalty", note: "Awareness, Consideration, Deal, Experience, Loyalty" }
+  - { value: "Online + offline", label: "Digital and physical touchpoints on one map", note: "from ads and the cost tool to delivery points, service and chargers" }
+  - { value: "5", label: "Shared systems that pass the buyer to the next step", note: "growth, lead routing, CRM 360, purchase automation, data and AI" }
+glance:
+  problem: "A VinFast buyer sees an ad, chats with a bot, books a test drive, pays a deposit online and collects the car at a dealer. Each step had an owner. Nobody owned the whole path, so buyers waited between online and offline steps."
+  did: "With the Growth head, I mapped the buyer's five stages and put every online and offline step on them. Then I named the shared systems that pass the buyer to the next step: lead routing, one customer record, purchase automation and analytics."
+  role: "I built the map and the model with the Growth head, who set the direction and approved it."
+roles:
+  mine: "The five stages, the list of every step and where it sits, the hand-offs between online and offline, the shared systems, and the picture the team now plans from."
+  team: "The Growth head set the direction and approved the model. Sales advisors, dealers, the build team and the data team own the steps in their areas."
+next: car-product-pages
+card:
+  teaser: "A VinFast buyer moves between ads, chat, test drives, an online deposit and a dealer. With the Growth head, I mapped the whole path in five stages. The goal is less waiting from sign-up to delivery."
+  result: "One online to offline model for the O2O team"
+  journey: [Awareness, Consideration, Deal, Experience, Loyalty]
+  imageCaption: "The five customer stages in the O2O model."
+group: cx
+---
+import DataTable from '../../components/case/visuals/DataTable.astro';
+import o2oMap from '../../assets/images/cases/diagrams/o2o-journey.png';
+
+<Section id="problem" title="Every step had an owner, but nobody owned the path">
+
+<Figure src={o2oMap} alt="Diagram of VinFast's five buying stages from left to right: Awareness, Consideration, Deal, Experience and Loyalty. Consideration and Deal are highlighted, where buyers waited at the online to offline hand-off. Below each stage are its steps, such as AI chat, the cost tool, home test drives, online deposit, e-KYC and e-contract." caption="Diagram I made from the project. Simplified from the O2O model." frame="white" />
+
+VinFast sells electric cars and scooters online and hands them over offline. A buyer might click an ad and ask the AI chat about range. Then they use the cost tool, book a home test drive, pay a deposit online and collect the car. A different team ran each step. When a buyer moved from an online step to an offline one, they often waited. They waited for a call back, for paperwork, for a delivery date. So it took longer than needed to go from sign-up to driving home.
+
+</Section>
+
+<Section id="found" title="The delays sat at the hand-offs, not inside the steps">
+
+- **Online and offline were planned separately.** Ads, the website and chat were judged on leads; showrooms and dealers on sales. Nobody looked at the gap in between.
+- **The same buyer had several records.** A chat lead, a test-drive booking and a deposit could sit in different places. Sales saw only part of the story.
+- **Paperwork happened late and in person.** Identity checks and contracts waited for the showroom visit. That added days after the buyer had already decided.
+- **After delivery, the journey stopped.** Service booking, charging and referrals were not tied back to the buyer who had just become an owner.
+
+</Section>
+
+<Section id="decisions" title="Five stages, every step on one map, shared systems underneath">
+
+<Decisions>
+<Decision title="Organize by the buyer's stage, not by department">
+
+I used five stages a buyer would recognize: Awareness, Consideration, Deal, Experience and Loyalty. Each step sits in the stage where the buyer meets it, whichever team runs it.
+
+</Decision>
+<Decision title="Put online and offline steps side by side">
+
+A home test drive and the online cost tool answer the same question at the same stage. Showing them together made it clear where an online step should hand straight to an offline one.
+
+</Decision>
+<Decision title="Name the systems that move buyers along">
+
+Five shared systems run under every stage. They are online growth, automatic lead scoring and routing, one customer record (CRM 360), purchase automation, and data and AI analytics. They turn a lead into a call, and a deposit into a delivery date, without the buyer waiting.
+
+</Decision>
+<Decision title="Keep the picture small enough to plan from">
+
+The first draft was a five-row table that read as a list. I redrew it as one loop with the buyer in the middle. Now the Growth head uses it in planning meetings, and every step owner can find their place.
+
+</Decision>
+</Decisions>
+
+</Section>
+
+<Section id="shipped" title="A buying path map the team plans from">
+
+<Figure caption="Touchpoints by stage, from the O2O operating model. Rewritten for this site; the original is in Vietnamese.">
+  <DataTable
+    caption="VinFast O2O touchpoints by stage"
+    head={['Stage', 'Digital touchpoints', 'Physical touchpoints']}
+    boldLast={false}
+    rows={[
+      ['Awareness', 'Ads, the website', 'Trade marketing, test-drive events'],
+      ['Consideration', 'VinFast AI chat, the cost of ownership tool, the hotline bot, lead nurturing', 'Home test drives'],
+      ['Deal', 'Online deposit, e-KYC, e-contract, order tracking', 'Dealers'],
+      ['Experience', 'Owner portal, service booking', 'Delivery points, service centers, V-GREEN chargers'],
+      ['Loyalty', 'Referral platform', 'Service visits'],
+    ]}
+  />
+</Figure>
+
+- **The map:** five stages with every online and offline step, each tied to the team that runs it.
+- **The shared systems:** five of them, from lead routing to analytics, each with the hand-off it owns.
+- **The link to my other work:** the car pages, the Zalo showroom, the sales chat and the Shopee store each sit at one point on this map.
+
+</Section>
+
+<Section id="results" title="One picture of the buyer that the team now plans from">
+
+The O2O team now plans channels and fixes from this model. For each change, the team asks three things. Which stage does it serve? Which hand-off does it shorten? Who owns it?
+
+- **What it is for:** a shorter time from registration to delivery, by removing waits at the online to offline hand-offs.
+- **Next:** read the time between each pair of stages from the customer record, so the slowest hand-off is the next one we fix.
+
+</Section>
+
+<Section id="learned" title="The useful unit is the hand-off">
+
+- Listing the steps is easy. The value came from naming who passes the buyer to whom, and how fast.
+- A model the team can see on one screen gets used. The detailed version still exists, but the loop is what people open in meetings.
+
+</Section>

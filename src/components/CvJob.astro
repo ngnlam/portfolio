@@ -82,7 +82,7 @@ const caseAttrs = (slug: string) => ({
       <p class="job__cases">
         {job.cases.map((c) => (
           <a href={`/work/${c.slug}`} class="block__link" {...caseAttrs(c.slug)}>
-            Read the case<span class="sr-only">: {c.label}</span>
+            {job.cases!.length > 1 ? c.label : <>Read the case<span class="sr-only">: {c.label}</span></>}
             <Icon name="arrowRight" size={16} />
           </a>
         ))}

@@ -12,7 +12,7 @@ import { SITE } from '../data/site';
 import vf9Hero from '../assets/images/home/vf9-live-hero.jpg';
 import agentFixes from '../assets/images/cases/ai-agent/real-installment-answer.png';
 import agentKnowledge from '../assets/images/cases/ai-agent/real-knowledge-test-chat.png';
-import dynoWide from '../assets/images/cases/dyno/dyno-wide.jpg';
+import riderJourney from '../assets/images/work/first-trips-journey.png';
 import { HOW_I_WORK } from '../data/how-i-work';
 
 const person = {
@@ -33,17 +33,17 @@ const agentRules = [
 ];
 ---
 <BaseLayout
-  title="Leo Lam Nguyen | Digital Product Builder"
-  description="I turn what users actually do into what a product should do next: requirements, launches and measurement at VinFast, VinDynamics and Xanh SM, plus a product of my own."
+  title="Leo Lam Nguyen | Digital customer experience"
+  description="I improve how people buy, book and sign up: EV buyers at VinFast, B2B data buyers at VinDynamics, riders and drivers at Xanh SM. Eight customer experience case studies with the decisions and the results."
   jsonLd={person}
 >
   <section class="container hero" aria-labelledby="hero-title">
     <div class="hero__text">
-      <span class="lbl muted">Digital product builder in Hanoi</span>
-      <h1 id="hero-title" class="d h-hero">I turn what users <span class="hero__hl">actually do</span> into what a product should do next.</h1>
-      <p class="hero__sub">Then I turn it into requirements or a working build, and measure what changed. Recent work: entry points for VinFast's car pages, requirements for an AI security robot, rider journeys at Xanh SM judged by trips, and an AI sales agent with evals and guardrails.</p>
+      <span class="lbl muted">Digital customer experience in Hanoi</span>
+      <h1 id="hero-title" class="d h-hero">I improve how people <span class="hero__hl">buy, book and sign up</span>.</h1>
+      <p class="hero__sub">I find where buyers, riders and drivers get stuck, decide what to change, work with the teams that build it and measure what happened. Recent work: VinFast's online to offline buying path, new ways to reach a sales advisor on the car pages, an after-hours sales chat, and rider messages at Xanh SM judged on completed rides.</p>
       <div class="hero__actions">
-        <Button href="/work" variant="primary" block>See the work</Button>
+        <Button href="/work" variant="primary" block>See the case studies</Button>
         <Button href="#talk" variant="secondary" block>Say hello</Button>
       </div>
       <LogoBand variant="grid" class="only-mobile hero__logos" />
@@ -57,7 +57,7 @@ const agentRules = [
 
   <section class="container work section" aria-labelledby="work-title">
     <div class="work__head">
-      <h2 id="work-title" class="d h-section">Three projects I'd walk you through first</h2>
+      <h2 id="work-title" class="d h-section">Three case studies I'd walk you through first</h2>
       <Button href="/work" variant="secondary" class="only-desktop-inline">See all work</Button>
     </div>
 
@@ -90,7 +90,7 @@ const agentRules = [
             </ol>
           </div>
         </div>
-        <h3 class="d case-card__title case-card__title--lg">An AI sales agent for VinFast, live in six days and fixed from its first 2,000 real conversations</h3>
+        <h3 class="d case-card__title case-card__title--lg">VinFast buyers wrote after hours and nobody answered. I launched an AI sales chat that now answers 98% of messages</h3>
         <span class="case-card__result dash-top">
           <span class="lbl">98% of messages answered, 2,000 chats evaluated</span>
           <span class="only-desktop"><Icon name="arrowUpRight" size={22} /></span>
@@ -110,24 +110,24 @@ const agentRules = [
             <span class="lbl lbl--sm muted">2026</span>
           </span>
           <Image src={vf9Hero} alt="The live VF 9 product page, with the starting price and one deposit button in the hero." widths={[400, 700, 1015]} sizes="(min-width: 900px) 360px, 90vw" class="dyno-media agent-media" />
-          <h3 class="d case-card__title">Entry points I specified for VinFast's car pages, where four in five car-page leads started in the first month</h3>
+          <h3 class="d case-card__title">VinFast car shoppers could not reach a sales advisor. I added new ways to ask, and they now start four in five car-page leads</h3>
           <span class="case-card__result dash-top"><span class="lbl">81% of car-page leads via my entry points</span></span>
         </a>
 
         <a
-          href="/work/dyno-requirements"
+          href="/work/xanh-sm-rider-journeys"
           class="card case-card"
           data-umami-event="case_card_click"
-          data-umami-event-case="dyno-requirements"
+          data-umami-event-case="xanh-sm-rider-journeys"
           data-umami-event-from="home"
         >
           <span class="case-card__brand">
-            <Image src={LOGOS.vindynamics.src} alt="VinDynamics" height={32} densities={[1, 2]} class="case-card__logo case-card__logo--sm" />
-            <span class="lbl lbl--sm muted">2026</span>
+            <Image src={LOGOS.xanhsm.src} alt="Xanh SM" height={26} densities={[1, 2]} class="case-card__logo case-card__logo--sm" />
+            <span class="lbl lbl--sm muted">2025</span>
           </span>
-          <Image src={dynoWide} alt="Dyno standing in an underground car park, under pipes and lights, in front of a yellow and black striped wall." widths={[400, 700, 1000]} sizes="(min-width: 900px) 360px, 90vw" class="dyno-media" />
-          <h3 class="d case-card__title">Requirements for an AI security robot: what Dyno detects, and what stays with the guard</h3>
-          <span class="case-card__result dash-top"><span class="lbl">18 parking user stories cut to the 6 that would change the build</span></span>
+          <Image src={riderJourney} alt="The new-rider journey, recreated: sign-up, a how-to push on day 0, a welcome offer on days 2 to 5, an A/B test on day 7 and a last reminder on days 12 to 14." widths={[400, 700, 1000]} sizes="(min-width: 900px) 360px, 90vw" class="dyno-media" />
+          <h3 class="d case-card__title">New Xanh SM riders installed the app but never booked. I built 30+ message flows by behavior and judged them on completed rides</h3>
+          <span class="case-card__result dash-top"><span class="lbl">30+ flows live; 1.7M completed rides while riders were in them</span></span>
         </a>
       </div>
     </div>

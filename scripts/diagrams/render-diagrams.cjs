@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({channel:'chrome'});
+for(const n of ['o2o-journey','shopee-pickup','driver-journey','b2b-buyer-journey']){const f='/Users/lamnguyen/PERSONAL PROJECT/portfolio/src/assets/images/cases/diagrams/'+n+'.svg';const svg=require('fs').readFileSync(f,'utf8');const [w,h]=svg.match(/viewBox="0 0 (\d+) (\d+)"/).slice(1).map(Number);
+const p=await b.newPage({viewport:{width:w,height:h},deviceScaleFactor:2});await p.goto('file://'+f);await p.screenshot({path:f.replace('.svg','.png')});await p.close();require('fs').renameSync(f,'/private/tmp/claude-501/s/742471078373/scratchpad/'+n+'.svg');}await b.close();})();

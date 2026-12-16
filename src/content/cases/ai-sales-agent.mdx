@@ -1,8 +1,8 @@
 ---
-title: "An AI sales agent for VinFast, live in six days and fixed from its first 2,000 real conversations"
-seoTitle: "An AI sales agent on VinFast's Messenger page | Leo Lam Nguyen"
-description: "I scoped, grounded and launched an AI sales agent on VinFast's Messenger page in six days, then ran an error analysis on its first 2,000 conversations and fixed what it got wrong."
-order: 2
+title: "VinFast buyers wrote after hours and nobody answered. I launched an AI sales chat that now answers 98% of messages"
+seoTitle: "Sales chat for VinFast buyers after hours | Leo Lam Nguyen"
+description: "On VinFast's sales page, 57% of chats in week one started after office hours, and nobody answered. I launched an AI sales chat in six days and limited it to approved product files. I fixed it from its first 2,000 conversations. The handover to sales is the next area to improve."
+order: 4
 company: VinFast
 year: "2026"
 role: Product owner
@@ -16,22 +16,22 @@ tiles:
   - { value: "57%", label: "Chats that came after office hours", note: "week one, 2 to 9 Nov 2026; first message outside 8 am to 5 pm" }
   - { value: "84%+", label: "Installment answers complete", note: "84% to 93% a day, 5 to 9 Nov, up from 0% on launch day" }
 glance:
-  problem: "Nobody was assigned to answer VinFast's O2O sales page on Messenger, and most buyers wrote after office hours. The group's own chatbot was not due until the end of November."
-  did: "I scoped and grounded an AI sales agent, launched it in six days, ran an error analysis on its first 2,000 conversations and fixed what broke, then designed a rule-based bot for the Zalo Official Account and an email series to follow up the leads."
-  role: "Product owner: scope, knowledge, guardrails, evals and every launch call."
+  problem: "Nobody was assigned to answer VinFast's O2O sales page on Messenger. Most buyers wrote after office hours. The group's own chatbot was not due until the end of November."
+  did: "I set the scope of an AI sales chat and limited it to approved files. I launched it in six days. I read its first 2,000 conversations and fixed what broke. Then I designed a rule-based bot for Zalo and an email series to follow up the leads."
+  role: "Product owner: scope, knowledge, safety rules, testing and every launch decision."
 roles:
-  mine: "Platform choice, scope and guardrails, the knowledge sources, setup and launch, the week-one error analysis, the fix list, the regression test, the Zalo Official Account bot decision and design, and the email platform scorecard and series plan."
+  mine: "Platform choice, scope and safety rules, the knowledge sources, setup and launch, the week-one error analysis, the fix list, the repeat test after each fix, the Zalo Official Account bot decision and design, and the email platform scorecard and series plan."
   team: "Meta provides the model. Claude analyzed exports and drafted instructions under my brief. A colleague tested; the build team supplied product data; my manager reviewed."
-next: dyno-requirements
+next: zalo-showroom
 card:
-  teaser: "Nobody answered VinFast's sales page after hours. I launched an AI sales agent in six days, then ran an error analysis on its first 2,000 real conversations and fixed what it got wrong."
-  result: "98% of messages answered, 2,000 chats evaluated"
+  teaser: "Most chats on VinFast's sales page came after office hours, about price, battery and installments. I launched an AI sales chat in six days and fixed it from its first 2,000 real conversations."
+  result: "98% of messages answered; installment answers complete 84% to 93%"
   image: "../../assets/images/cases/ai-agent/real-installment-answer.png"
   imageAlt: "A live Messenger conversation in Vietnamese: a buyer asks whether they can pay in installments, and the AI agent answers with both ways to pay, labeled as AI-generated."
   imageCaption: "A live conversation after the fix."
   imageKind: wide
 ogImage: /og/ai-sales-agent.png
-group: ai
+group: cx
 ---
 import { Image } from 'astro:assets';
 import DataTable from '../../components/case/visuals/DataTable.astro';
@@ -49,7 +49,7 @@ VinFast's O2O sales page runs Messenger ads for electric scooters and cars, but 
 
 <Section id="found" title="Buyers ask about money first, and the agent is only as good as its files">
 
-- **Price questions dominate.** In the first 2,000 conversations, buyers asked about price, the monthly battery rental fee and installments far more than about specs.
+- **Price questions dominate.** In the first 2,000 conversations, buyers asked about price, the monthly battery fee and installments far more than about specs.
 - **I control the knowledge, not the model.** Meta's agent looks up the files I give it, then writes the reply. When an answer is wrong, the fix is almost always in those files or in its instructions.
 
 <Figure caption="What buyers asked in the first 2,000 conversations of my export, which covers 2 to 9 November; the agent went live on 3 November. One conversation can ask several things, so the shares add up to more than 100%.">
@@ -68,7 +68,7 @@ VinFast's O2O sales page runs Messenger ads for electric scooters and cars, but 
 
 </Section>
 
-<Section id="decisions" title="A grounded agent with one job and a way out to a person">
+<Section id="decisions" title="An agent that only uses approved facts, with one job and a way out to a person">
 
 <Decisions>
 <Decision title="Launch Meta's agent now, as a stopgap">
@@ -111,7 +111,7 @@ The agent asks for a phone number once instead of guessing and passes it to sale
       ['Out of scope', 'Complaints, defects, refunds, on-road price estimates, showroom recommendations'],
       ['Grounding', 'Product catalog, price list and policy entries, synced from Google Drive'],
       ['Fallback', 'Ask for a phone number once and pass it to sales'],
-      ['Evaluation', 'The first 2,000 real conversations, plus a 23-question regression test'],
+      ['Evaluation', 'The first 2,000 real conversations, plus a 23-question repeat test'],
       ['Known limits', 'Meta switches the agent off in chats started from ad comments'],
     ]}
   />
@@ -121,7 +121,7 @@ The agent asks for a phone number once instead of guessing and passes it to sale
 
 <Section id="shipped" title="Live on 3 November, six days after the first setup">
 
-In the first week I exported every conversation, sorted them by question with a script, read samples of each kind and turned what broke into a fix list. Two failures stood out because they hit common questions:
+In the first week I exported every conversation and sorted them by question with a script. I read samples of each kind and turned what broke into a fix list. Two failures stood out because they hit common questions:
 
 <Figure caption="Week-one error analysis on 2,000 conversations. Affected is the share of conversations on that question where the agent went wrong.">
   <DataTable
@@ -135,7 +135,7 @@ In the first week I exported every conversation, sorted them by question with a 
   />
 </Figure>
 
-Three smaller fixes followed in the first days. Buyers asking where to see a bike got the head-office address 49 times; the agent now answers from a list of 141 pickup points by province. Links now come only from the knowledge files, after a test-site link went out seven times on launch day. Greetings now appear only in the first message.
+Three smaller fixes followed in the first days. Buyers asking where to see a bike got the head-office address 49 times. The agent now answers from a list of 141 pickup points by province. Links now come only from the knowledge files, after a test-site link went out seven times on launch day. Greetings now appear only in the first message.
 
 <Figure caption="A live conversation after the installment fix of 4 November, made after my manager's review and before the week-one error analysis: asked about installments, the agent names both ways to pay. Customer name and photo blurred.">
   <Image src={chat} alt="A Messenger conversation in Vietnamese: the buyer asks Can I pay in installments, and the AI agent replies yes, with two ways to pay at the online deposit step, through VinFast's finance partners or by credit card, then asks which model the buyer is considering. The reply is labeled AI-generated." widths={[600, 900, 1275]} sizes="(min-width: 1100px) 680px, 100vw" />
@@ -149,12 +149,12 @@ Three smaller fixes followed in the first days. Buyers asking where to see a bik
   <Image src={insights} alt="Meta Business Suite messaging insights in Vietnamese: a 94% response rate, a 1 minute 14 seconds response time, and a line chart of daily contacts that jumps after launch in November; the counts and the chart's vertical axis are blurred." widths={[600, 900, 1208]} sizes="(min-width: 1100px) 680px, 100vw" />
 </Figure>
 
-- **Reach:** 57% of week-one chats (2 to 9 November) started outside office hours, 8 am to 5 pm, when nobody had been answering. In week one the page answered 98.1% of messages by Meta's response rate; in the conversation export, half of the agent's replies went out within 12 seconds.
-- **Leads:** the agent now asks for a phone number when a buyer wants a quote, a test ride or a call back and passes it to sales, so chats that used to go unanswered turn into leads. How fast sales follows up is the open problem.
-- **Answer quality:** installment answers that named both ways to pay rose from 0% on launch day to between 84% and 93% a day from 5 to 9 November, after a fix on 4 November. My manager's review found the gap. The median reply got shorter, from 534 to 429 characters.
-- **Regression test:** on 18 November an independent agent asked 23 test questions and 11 passed on the first run. The failures traced back to five knowledge entries that Meta had silently reverted. I re-created them, and the re-run passed except one answer about prepayment discounts, now on the fix list.
+- **Reach:** 57% of week-one chats (2 to 9 November) started outside office hours, 8 am to 5 pm, when nobody had been answering. In week one the page answered 98.1% of messages, by Meta's response rate. In the conversation export, half of the agent's replies went out within 12 seconds.
+- **Leads:** when a buyer wants a quote, a test ride or a call back, the agent asks for a phone number and passes it to sales. Chats that used to go unanswered now turn into leads. The handover is where I am working next: making sure every number a buyer leaves gets a call from sales the same day.
+- **Answer quality:** installment answers that named both ways to pay rose from 0% on launch day to between 84% and 93% a day from 5 to 9 November. The fix went in on 4 November. My manager's review found the gap. The median reply got shorter, from 534 to 429 characters.
+- **Repeat test:** on 18 November an independent agent asked 23 test questions and 11 passed on the first run. The failures traced back to five knowledge entries that Meta had silently reverted. I re-created them, and the re-run passed except one answer about prepayment discounts, now on the fix list.
 
-For the Zalo Official Account, where an AI model would have needed a new data agreement, I chose rules over AI:
+For the Zalo Official Account, an AI model would have needed a new data agreement. So I chose rules over AI.
 
 <Figure caption="Build or not for the Zalo Official Account bot: four options, one picked.">
   <DataTable
@@ -169,21 +169,21 @@ For the Zalo Official Account, where an AI model would have needed a new data ag
   />
 </Figure>
 
-In a 478-message simulation, the rule-based design matched the right intent 94.1% of the time, up from 90.2% in the first draft; testers re-check it on live messages before launch.
+In a 478-message simulation, the rule-based design matched the right intent 94.1% of the time, up from 90.2% in the first draft. It went live for every buyer on 2 December.
 
-For leads who leave a number but don't deposit, I scored the two email platforms on 18 criteria in six weighted groups. Marketing Cloud scored 74 of 100 against 40, and the team fixed it as the platform until the end of 2026. I planned four emails over nine days, each answering one buying question: the offer, a day with the scooter, the running costs and a test ride. The first is approved as the template.
+For leads who leave a number but don't deposit, I scored the two email platforms on 18 criteria in six weighted groups. Marketing Cloud scored 74 of 100 against 40, and the team fixed it as the platform until the end of 2026. I planned four emails over nine days. Each answers one buying question: the offer, a day with the scooter, the running costs and a test ride. The first is approved as the template.
 
 <Figure caption="The first follow-up email, approved as the template, rendered from my design file. Product photos are missing from the export.">
   <Image src={email} alt="An email design for the Evo Grand Limited scooter: the offer price after a 3 million dong discount, a deposit button, key specs such as 262 km per charge with an extra battery, the offer deadline and four common questions." widths={[480, 800, 1200]} sizes="(min-width: 1100px) 420px, 100vw" style="max-width: 420px" />
 </Figure>
 
-**Next:** link the agent's leads to deposits in the sales system to measure its revenue impact.
+**Next:** tighten the handover to sales, then link chat leads to deposits in the sales system.
 
 </Section>
 
-<Section id="learned" title="The eval came from real conversations, not from my test cases">
+<Section id="learned" title="The best tests came from real conversations, not from my own test cases">
 
-- The worst failures were ones I would never have written as test cases: a head-office address for buyers asking where to see a bike, and a battery fee pushed to the hotline. Reading real conversations found them.
+- The worst failures were ones I would never have written as test cases. One was a head-office address for buyers asking where to see a bike. Another was a battery fee question pushed to the hotline. Reading real conversations found them.
 - On a platform I don't control, every change needs a re-test. Meta silently reverted edits to five knowledge entries twice.
 
 </Section>

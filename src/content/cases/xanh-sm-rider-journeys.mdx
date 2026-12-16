@@ -1,53 +1,54 @@
 ---
-title: "Behavior-based rider journeys at Xanh SM: 1.7 million trips while riders were in them, and new drivers 34% cheaper"
-seoTitle: "Rider journeys and driver growth at Xanh SM | Leo Lam Nguyen"
-description: "At Xanh SM I worked on both sides of the marketplace: automated rider journeys judged on trips, a diagnosis of the food cart, and seeding content for online driver recruitment as the cost per new driver fell 34%."
-order: 5
+title: "New Xanh SM riders installed the app but never booked. I built 30+ message flows by behavior and judged them on completed rides"
+seoTitle: "Rider onboarding and retention at Xanh SM | Leo Lam Nguyen"
+description: "At Xanh SM, I designed what riders see from install to first ride, and how we bring them back. That meant 30+ message flows triggered by behavior and judged on completed rides. It also meant a funnel view for new, returning and active riders, six app improvements and a food checkout fix plan."
+order: 6
 company: Xanh SM
 year: "2025"
-role: Builder
-team: "Growth and retention manager (strategy, approval), promotions team (offer matrix), data team (segment data), driver supply team (recruitment)"
-timeline: "Jul 2024 to Apr 2026"
+role: Product owner
+team: "Growth retention manager (strategy, approval), promotions team (offer matrix), data team (segment data), product team (app UX), the Philippines market team"
+timeline: "Jul 2025 to Apr 2026"
 stages: [Define, Decide, Ship, Measure]
 tools: [CleverTap]
 tiles:
-  - { value: "1.7M", label: "Trips by riders while inside my journeys", note: "as counted by CleverTap, to 11 Sep 2025; no holdout yet" }
-  - { value: "-34%", label: "Cost per new driver", note: "Bike drivers, June 2025 against April and May, as online channels took over" }
-  - { value: "53%", label: "Online marketing's share of new Bike drivers", note: "June 2025, up from 24% in April and May; ads and seeding together" }
+  - { value: "30+", label: "Behavior-triggered journeys live in CleverTap", note: "onboarding, activation and win-back, by April 2026" }
+  - { value: "1.7M", label: "Completed rides by riders while inside the journeys", note: "CleverTap count to 11 Sep 2025, across the first 14 journeys" }
+  - { value: "6", label: "App UX improvements handed to the product team", note: "from the funnel findings, plus a food checkout fix plan" }
 glance:
-  problem: "Xanh SM, Vietnam's electric ride-hailing app, needed both sides of the marketplace to grow: drivers to meet demand, and riders who keep riding instead of signing up and disappearing."
-  did: "I led seeding content as driver recruitment moved online, then rebuilt rider messaging around behavior: 30+ automated journeys in CleverTap by April 2026, each judged on trips, plus a diagnosis of where food orders stalled."
-  role: "I built the journeys and wrote their messages, ran the driver content, and analyzed the funnels. Named an Advanced Employee of the Year 2025."
+  problem: "New riders installed the app and never booked. Past riders drifted away. Messages went to everyone on the same day and were judged on clicks, not rides."
+  did: "I split riders by their last action and designed a message flow for each group, from first steps to win-back. I judged every flow on completed rides. I turned the points where riders dropped off into app and checkout fixes."
+  role: "Owner of the rider lifecycle journeys: segments, journey design and build, copy, weekly measurement and the funnel proposals."
 roles:
-  mine: "Driver recruitment content and channel mix, behavior segments, journey design and build in CleverTap, message copy and tone rules, the send schedule, weekly reports on trips, the food funnel analysis, and support for the Philippines team."
-  team: "The zero-trip and churn strategy came from the department, and my manager approved it. The promotions team owned the offer matrix; the data team owned the segment data; the driver supply team ran recruitment with me."
-next: o2o-measurement
+  mine: "Behavior segments, journey design and build in CleverTap, message copy and tone rules, the send schedule, weekly reports on rides, the install to completed ride framework, the UX and food checkout proposals, and support for the Philippines team."
+  team: "My manager approved the strategy and each journey. The promotions team owned the offer matrix, the data team the segment data, and the product team the app changes."
+next: xanh-sm-driver-journey
 card:
-  teaser: "At Xanh SM I worked on both sides of the marketplace: riders took 1.7 million trips while in my journeys (CleverTap count, no holdout yet), and I led seeding content as online driver recruitment cut the cost per new driver by 34%."
-  result: "1.7M trips while in journeys; drivers 34% cheaper"
+  teaser: "New riders installed the app and never booked. I split riders by their last action, built 30+ message flows in CleverTap and judged each one on completed rides, not clicks."
+  result: "30+ flows live; 1.7M completed rides while riders were in them"
   image: "../../assets/images/about/team-xanhsm.jpg"
   imageAlt: "Leo at a Xanh SM team session, sitting with colleagues in team shirts."
   imageCaption: "With the Xanh SM team."
   imageKind: photo
 ogImage: /og/xanh-sm-rider-journeys.png
+group: cx
 ---
 import { Image } from 'astro:assets';
 import DataTable from '../../components/case/visuals/DataTable.astro';
 import firstTrips from '../../assets/images/work/first-trips-journey.png';
 import team from '../../assets/images/about/team-xanhsm.jpg';
 
-<Section id="problem" title="A marketplace that needed drivers and riders at the same time">
+<Section id="problem" title="Riders installed the app, then never booked">
 
-Xanh SM is Vietnam's electric ride-hailing app. To grow, it needed more drivers to meet demand and more riders who keep riding. Driver hiring leaned on offline channels, and rider messaging ran on a calendar: the same push to everyone on the same day, judged by click-through rate.
+Xanh SM is Vietnam's electric ride-hailing app. Plenty of people installed it, and too many stopped before their first ride: some never opened it again, some checked a price and left. Riders who had ridden drifted off after a few weeks. Messaging ran on a calendar, the same push to everyone on the same day, judged by click-through rate rather than by rides.
 
 </Section>
 
-<Section id="found" title="Drivers were online already, and riders differ by what they last did">
+<Section id="found" title="Riders differ by what they last did">
 
-- **Drivers scroll the same feeds riders do.** Online channels brought only about a quarter of new Bike drivers, so the cheapest channel was the least used.
+- **The funnel needed one view.** I proposed one view of the steps: install, app launch, booking screen, request and completed ride. We read it separately for new, returning and active riders. That showed where each group dropped off.
 - **Never-ridden riders differ by intent.** Some never opened the app after signing up; some checked prices; some requested a ride that did not happen. Each needs a different nudge.
 - **Lapsed riders differ by habit.** A frequent rider gone 21 days is a different case from an occasional rider gone 28.
-- **Food orders stalled for lack of a reason to continue, not for bugs.** Across 211,272 add-to-cart events, the drop-off pointed to missing prompts such as free delivery and to unfamiliar restaurants.
+- **Food orders stalled for lack of a reason to continue, not for bugs.** Across 211,272 add-to-cart events, the drop-off pointed to missing prompts, such as free delivery, and to unfamiliar restaurants.
 
 <Figure caption="The rider groups I built journeys for, defined by what each rider had done.">
   <DataTable
@@ -68,11 +69,6 @@ Xanh SM is Vietnam's electric ride-hailing app. To grow, it needed more drivers 
 <Section id="decisions" title="Journeys built on behavior, judged on trips">
 
 <Decisions>
-<Decision title="Recruit drivers where they already are">
-
-I led the seeding content as Bike driver recruitment shifted online: 145 pieces in one month, placed 7,250 times in the community groups drivers read.
-
-</Decision>
 <Decision title="Enter journeys by behavior, not by calendar">
 
 Each rider enters the journey that matches their last action. Riders who never opened the app get no journey, because there is nothing to respond to.
@@ -85,7 +81,7 @@ I turned down booking a first trip on a new rider's behalf, because it only move
 </Decision>
 <Decision title="Judge every journey on trips">
 
-Every week I tracked opens, clicks and trips completed for each journey, judged it on trips, and raised or lowered its sending frequency based on that.
+Every week I tracked opens, clicks and completed trips for each flow. I judged it on trips and sent it more or less often based on that.
 
 </Decision>
 <Decision title="Fixed send times, approved offers, no guilt">
@@ -97,11 +93,11 @@ Messages go out at 8 am, 11 am or 7 pm. Offers come only from the approved matri
 
 </Section>
 
-<Section id="shipped" title="30+ journeys, a driver content engine and a food cart plan">
+<Section id="shipped" title="30+ journeys, a funnel framework and fixes for the app">
 
-- **Journeys in CleverTap:** 14 for never-ridden and lapsed riders by September 2025, plus three for the team in the Philippines, and more than 30 across rider groups, provinces and services (bike, car, express and food) by April 2026.
+- **Journeys in CleverTap:** 14 for never-ridden and lapsed riders by September 2025, plus three for the team in the Philippines. By April 2026 there were more than 30 across rider groups, provinces and services (bike, car, express and food).
 - **Food cart:** a four-fix plan for the cart, led by a free-delivery prompt right after add to cart and timed cart reminders.
-- **Driver content:** 145 pieces and 7,250 placements in driver groups for Bike drivers in a single month.
+- **App UX:** six improvements for the product team, covering promotions, the profile, membership and QR payment.
 - **Tone rules and a prompt template** so AI tools draft push and Zalo notification messages in the team's voice.
 
 <Figure caption="Recreated for this site: the new-rider journey. Steps, timing and copy are simplified.">
@@ -110,7 +106,7 @@ Messages go out at 8 am, 11 am or 7 pm. Offers come only from the approved matri
 
 </Section>
 
-<Section id="results" title="1.7 million trips by riders in the journeys, and new drivers 34% cheaper">
+<Section id="results" title="1.7 million completed rides while riders were in the journeys">
 
 <Figure caption="Trips completed by riders while they were in a journey, to 11 September 2025, as counted by CleverTap.">
   <DataTable
@@ -125,21 +121,8 @@ Messages go out at 8 am, 11 am or 7 pm. Offers come only from the approved matri
   />
 </Figure>
 
-<Figure caption="Bike driver recruitment, June 2025 alone against April and May combined. Online covers ads and seeding together.">
-  <DataTable
-    caption="Driver recruitment, June 2025"
-    head={['Measure', 'Change']}
-    boldLast={false}
-    rows={[
-      ["Online marketing's share of new drivers", 'From 24% to 53%'],
-      ['Cost per new driver', '34% lower'],
-      ['New drivers from marketing', '66% more'],
-    ]}
-  />
-</Figure>
-
 - Trips in the never-ridden journeys grew 28% month over month.
-- I was named an Advanced Employee of the Year 2025 at Xanh SM.
+- The journeys ran every week, and I was named an Advanced Employee of the Year 2025 at Xanh SM.
 - **Next:** read each journey's lift against a holdout group, since CleverTap counts every trip a rider takes while in a journey.
 
 <Figure caption="With the Xanh SM team.">
